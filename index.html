@@ -37,12 +37,14 @@
 
       #unity-canvas {
         position: fixed;
-        left: 0;
-        top: 0;
-        width: 100vw;
+        /* keep clear of the notch, status bar and home bar: the page itself runs under them (viewport-fit=cover),
+           but nothing there can be seen or touched properly. env() is 0 where there is nothing to avoid. */
+        left: env(safe-area-inset-left, 0px);
+        top: env(safe-area-inset-top, 0px);
+        width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
         /* dvh follows the address bar sliding in and out; vh is the fallback for older browsers */
-        height: 100vh;
-        height: 100dvh;
+        height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
         display: block;
         outline: none;
         /* every touch goes to the game: no pinch zoom, no double-tap zoom, no scrolling */
@@ -69,7 +71,7 @@
       /* near the top, out of the way of the game's own buttons. only shown where the browser can do it. */
       #fullscreen-button {
         position: fixed;
-        top: 6px;
+        top: calc(6px + env(safe-area-inset-top, 0px));
         left: 50%;
         transform: translateX(-50%);
         display: none;
@@ -87,7 +89,7 @@
         position: fixed;
         left: 8px;
         right: 8px;
-        bottom: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
         display: none;
         padding: 10px 12px;
         border-radius: 10px;
